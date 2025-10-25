@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ats-score-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m spacy download en_core_web_sm
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MODEL_CACHE_DIR
+        value: /tmp/models
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: KEEP_FILES
+        value: "false"
+    healthCheckPath: /api/v1/health

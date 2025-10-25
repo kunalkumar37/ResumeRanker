@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ats-score-backend
+    env: python
+    plan: free
+    buildCommand: cd backend && pip install -r simple_requirements.txt
+    startCommand: cd backend && python simple_main.py
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: 8000
+
+  - type: static
+    name: ats-score-frontend
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/out
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://ats-score-backend.onrender.com
